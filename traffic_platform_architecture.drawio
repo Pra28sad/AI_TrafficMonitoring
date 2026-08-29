@@ -1,0 +1,152 @@
+<mxfile host="Electron" modified="2026-06-16T19:00:00.000Z" agent="Mozilla/5.0" version="21.6.8" type="device">
+  <diagram id="traffic_architecture" name="Traffic Intelligence Platform">
+    <mxGraphModel dx="1200" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        
+        <!-- ==================== TRAINING COMPONENT (Yellow/Gold) ==================== -->
+        <mxCell id="training_group" value="TRAINING COMPONENT" style="swimlane;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;fontStyle=1;align=center;verticalAlign=top;startSize=25;" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="280" height="360" as="geometry" />
+        </mxCell>
+        <mxCell id="train_s1" value="Synthetic Data Generator&#xa;(Traffic Scenario Builder)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFDF0;strokeColor=#D6B656;" vertex="1" parent="training_group">
+          <mxGeometry x="30" y="50" width="220" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="train_s2" value="Feature &amp; Label Definition&#xa;(Density, Speed, Decel)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFDF0;strokeColor=#D6B656;" vertex="1" parent="training_group">
+          <mxGeometry x="30" y="130" width="220" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="train_s3" value="Model Training Loop&#xa;(Random Forest, XGB, LGBM)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFDF0;strokeColor=#D6B656;" vertex="1" parent="training_group">
+          <mxGeometry x="30" y="210" width="220" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="train_s4" value="Weight Serialization&#xa;(joblib.dump -&gt; weights/)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFDF0;strokeColor=#D6B656;" vertex="1" parent="training_group">
+          <mxGeometry x="30" y="290" width="220" height="50" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="t_edge1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="training_group" source="train_s1" target="train_s2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t_edge2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="training_group" source="train_s2" target="train_s3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t_edge3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="training_group" source="train_s3" target="train_s4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== INFERENCE COMPONENT (Blue) ==================== -->
+        <mxCell id="inference_group" value="INFERENCE COMPONENT" style="swimlane;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontStyle=1;align=center;verticalAlign=top;startSize=25;" vertex="1" parent="1">
+          <mxGeometry x="380" y="40" width="360" height="520" as="geometry" />
+        </mxCell>
+        <mxCell id="inf_s1" value="FFmpeg Video Ingestion Pipe&#xa;(RTSP / Local Video Stream)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5F8FF;strokeColor=#6C8EBF;" vertex="1" parent="inference_group">
+          <mxGeometry x="30" y="40" width="300" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="inf_s2" value="YOLOv8 Multi-Object Tracking&#xa;(Vehicle Class Filtering &amp; Speeds)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5F8FF;strokeColor=#6C8EBF;" vertex="1" parent="inference_group">
+          <mxGeometry x="30" y="120" width="300" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="inf_s3" value="Region Mapping &amp; Violations&#xa;(RegionMapping, RuleManager, SOPs)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5F8FF;strokeColor=#6C8EBF;" vertex="1" parent="inference_group">
+          <mxGeometry x="30" y="200" width="300" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="inf_s4" value="Real-time Feature Builder&#xa;(Prepares ML Model Input Vector)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5F8FF;strokeColor=#6C8EBF;" vertex="1" parent="inference_group">
+          <mxGeometry x="30" y="280" width="300" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="inf_s5" value="Risk Scorer &amp; Fallbacks&#xa;(XGBoost/RF Classifier Scoring)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5F8FF;strokeColor=#6C8EBF;" vertex="1" parent="inference_group">
+          <mxGeometry x="30" y="360" width="300" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="inf_s6" value="Explainable AI Engine&#xa;(SHAP Feature Contribution Heuristics)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5F8FF;strokeColor=#6C8EBF;" vertex="1" parent="inference_group">
+          <mxGeometry x="30" y="440" width="300" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="i_edge1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="inference_group" source="inf_s1" target="inf_s2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="i_edge2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="inference_group" source="inf_s2" target="inf_s3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="i_edge3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="inference_group" source="inf_s3" target="inf_s4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="i_edge4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="inference_group" source="inf_s4" target="inf_s5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="i_edge5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="inference_group" source="inf_s5" target="inf_s6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== DATABASE COMPONENT (Green) ==================== -->
+        <mxCell id="database_group" value="DATABASE COMPONENT" style="swimlane;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;fontStyle=1;align=center;verticalAlign=top;startSize=25;" vertex="1" parent="1">
+          <mxGeometry x="800" y="40" width="320" height="230" as="geometry" />
+        </mxCell>
+        <mxCell id="db_s1" value="MongoDB Database&#xa;(Stores Telemetry JSON Documents)" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#F9FFF9;strokeColor=#82B366;" vertex="1" parent="database_group">
+          <mxGeometry x="40" y="40" width="240" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="db_s2" value="Local Power BI CSV Files&#xa;(vehicle_events, risk_scores, etc.)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F9FFF9;strokeColor=#82B366;" vertex="1" parent="database_group">
+          <mxGeometry x="40" y="140" width="240" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== ANALYTICS COMPONENT (Purple) ==================== -->
+        <mxCell id="analytics_group" value="ANALYTICS (DASHBOARDS)" style="swimlane;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;fontStyle=1;align=center;verticalAlign=top;startSize=25;" vertex="1" parent="1">
+          <mxGeometry x="800" y="310" width="320" height="230" as="geometry" />
+        </mxCell>
+        <mxCell id="an_s1" value="ThingsBoard IoT Telemetry&#xa;(Dashboard Occupancy &amp; Live Flow)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FDFBFE;strokeColor=#9673A6;" vertex="1" parent="analytics_group">
+          <mxGeometry x="40" y="45" width="240" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="an_s2" value="Power BI Report Services&#xa;(Visualizes Historic Congestion &amp; Risk)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FDFBFE;strokeColor=#9673A6;" vertex="1" parent="analytics_group">
+          <mxGeometry x="40" y="135" width="240" height="55" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== ALERTS COMPONENT (Red) ==================== -->
+        <mxCell id="alerts_group" value="ALERTS COMPONENT" style="swimlane;whiteSpace=wrap;html=1;fillColor=#F8CECC;strokeColor=#B85450;fontStyle=1;align=center;verticalAlign=top;startSize=25;" vertex="1" parent="1">
+          <mxGeometry x="380" y="600" width="360" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="al_s1" value="Telegram Alert Engine&#xa;(Threaded Alert Poster)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFDFD;strokeColor=#B85450;" vertex="1" parent="alerts_group">
+          <mxGeometry x="60" y="40" width="240" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="al_s2" value="Telegram / Mobile Chat alerts&#xa;(Formats Markdown Incidents &amp; Risks)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFDFD;strokeColor=#B85450;" vertex="1" parent="alerts_group">
+          <mxGeometry x="60" y="110" width="240" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="al_edge" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="alerts_group" source="al_s1" target="al_s2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== INTER-COMPONENT FLOW ARROWS ==================== -->
+        <!-- Training weights to Inference -->
+        <mxCell id="flow_train_to_inf" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#D6B656;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.692;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="train_s4" target="inf_s5">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="330" y="330" as="sourcePoint" />
+            <mxPoint x="370" y="390" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="350" y="330" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- Inference data output to Database -->
+        <mxCell id="flow_inf_to_db1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#6C8EBF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="inf_s4" target="db_s1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="760" y="345" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        
+        <mxCell id="flow_inf_to_db2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#6C8EBF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="inf_s6" target="db_s2">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="760" y="505" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Database to Analytics -->
+        <mxCell id="flow_db_to_an" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#82B366;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="db_s2" target="an_s2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Inference alerts trigger -->
+        <mxCell id="flow_inf_to_alerts" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#B85450;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="inf_s6" target="al_s1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

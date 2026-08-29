@@ -1,0 +1,30 @@
+accessToken: J3DGWW766K
+additionalInfo: null
+createdTime: 1740568363746
+customerId:
+  entityType: CUSTOMER
+  id: 13814000-1dd2-11b2-8080-808080808080
+deviceData:
+  configuration:
+    type: DEFAULT
+  transportConfiguration:
+    type: DEFAULT
+deviceProfileId:
+  entityType: DEVICE_PROFILE
+  id: 1079a6f0-bdd0-11ef-8b4f-2ffa6ffba425
+externalId: null
+firmwareId: null
+id:
+  entityType: DEVICE
+  id: 4e99fdd0-1d1c-11f0-98a7-39f1033bdee1
+label: null
+name: Device_26_02_2025_16_42_43
+ownerId:
+  entityType: TENANT
+  id: 81581c00-b87e-11ef-9d03-7b6fbe6344db
+softwareId: null
+tenantId:
+  entityType: TENANT
+  id: 81581c00-b87e-11ef-9d03-7b6fbe6344db
+type: AI Camera
+version: 1

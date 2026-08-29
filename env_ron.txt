@@ -1,0 +1,24 @@
+# env=dev
+# DEV_BASE_URL=http://devices.dev.antzsystems.com:8080
+# DEV_USERNAME=admin@lifesciencetrust.com
+# DEV_PASSWORD=lset321
+# DEV_DEVICE_ID=6f09bd30-e4b8-11f0-897a-e93a61db07f3
+# UPLOAD_URL=https://uatapi.antz.ril.com/api/upload/multi/file
+# ACCESS_KEY=az6519c66ec5a096.40716680
+# SOURCE_ID=vuWWLl8hy7TbqP3hpoPD
+
+PUSH_TO_MONGODB=False
+PUSH_TO_THINGSBOARD=False
+MONGODB_URI=
+MONGODB_DATABASE=traffic_db
+MONGODB_COLLECTION=telemetry
+RTSP_URL=O:\Desktop\antz_edgedevice_animal_monitoring\moonitoring_code\videos\accident_video.mp4
+SOURCE_ID=camera_accident_video
+TELEGRAM_BOT_TOKEN=8888434897:AAE-cWBBWNlKEoyK3C-GtbSXSdRqUZW1zOM
+TELEGRAM_CHAT_ID=5686251645,5114451555
+TELEGRAM_ACCIDENT_COOLDOWN=300
+PUSH_TO_LOCAL_JSON=True
+SAVE_IMAGES=False
+ENABLE_RISK_PREDICTION=False
+ENABLE_MULTI_SOURCE=True
+TELEGRAM_SUMMARY_INTERVAL=300

@@ -1,0 +1,49 @@
+# Python Bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environments
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# Logs and Scratch Files
+*.log
+*.txt
+!requirements.txt
+!env_ron.txt
+
+# Project Dataset / Media files
+videos/
+*.mp4
+*.avi
+*.m4v
+*.mkv
+*.webm
+
+# Run models and weight checkpoints
+*.pt
+*.pth
+runs/
+
+# IDE / System
+.idea/
+.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.swp
+.DS_Store
+
+# Temporary scripts
+tmp_*.py
+check_accident_video.py
+run_video_inference_alert.py
+test_*.py
+mock_*.py

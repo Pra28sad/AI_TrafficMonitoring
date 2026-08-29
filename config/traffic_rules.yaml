@@ -1,0 +1,28 @@
+cameras:
+  camera_accident_video:
+    rules:
+      congestion:
+        R1:
+          threshold: 5
+        R2:
+          threshold: 5
+      stationary:
+        duration_threshold: 15
+      wrong_way: {}
+    video_source: O:\Desktop\antz_edgedevice_animal_monitoring\moonitoring_code\videos\accident_video.mp4
+  camera_tbone3:
+    rules:
+      congestion:
+        R2:
+          threshold: 1
+        R3:
+          threshold: 1
+        R4:
+          threshold: 1
+      stationary:
+        duration_threshold: 15
+      wrong_way:
+        invalid_sequence:
+        - R1
+        - R2
+    video_source: C:\Users\prasad ayithireddy\Downloads\tbone (3).mp4
